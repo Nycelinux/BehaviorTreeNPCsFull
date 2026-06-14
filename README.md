@@ -23,6 +23,14 @@ Die Pause-Funktion ist derzeit noch nicht vollständig funktionsfähig. Der Paus
 
 Angriffe werden über die linke Maustaste ausgelöst. Die Funktion wurde mit dem Touchpad getestet und sollte auch mit einer normalen Maus funktionieren.
 
+### Spielbare Quests
+
+Aktuell sind nur 3 Quests spielbar, weitere können nicht abgeschlossen werden.
+
+### Limited Convai Anfragen
+
+Convai Dialogue ist im Monat auf eine bestimmte Anzahl (50?)beschränkt.
+
 ## Versionsverwaltung
 
 Das Projekt wurde ursprünglich mit GitHub Desktop verwaltet und auf GitHub hochgeladen.
