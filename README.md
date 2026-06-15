@@ -31,6 +31,10 @@ Aktuell sind nur 3 Quests spielbar, weitere können nicht abgeschlossen werden.
 
 Convai Dialogue ist im Monat auf eine bestimmte Anzahl (50?)beschränkt.
 
+### Achtung!
+
+In Präsentation ist von Eventgetriebenen Entscheidungen die Rede, um genau zu sein sind es aber vor allem state-driven Entscheidungen mit Polling und State Changes. Einige Mechaniken können als ereignisgesteuert betrachtet werden, da bestimmte Spielereignisse wie Questfortschritt oder Gegnerangriffe Zustände verändern, die anschließend von den Behaviour Trees ausgewertet werden.
+
 ## Versionsverwaltung
 
 Das Projekt wurde ursprünglich mit GitHub Desktop verwaltet und auf GitHub hochgeladen.
