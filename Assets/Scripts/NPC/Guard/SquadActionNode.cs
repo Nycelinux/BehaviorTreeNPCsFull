@@ -9,7 +9,9 @@ public class SquadActionNode : Node
     private float attackRange = 2.5f;
     private NavMeshAgent agent; 
     private float lastAttackTime;
+    private float healTime;
     private float attackCooldown = 1f;
+    private float healCooldown = 2f;
     public SquadActionNode(Blackboard blackboard, NPC_Guard guard, NavMeshAgent agent) : base(blackboard)
     {
         this.guard = guard;
@@ -29,7 +31,7 @@ public class SquadActionNode : Node
                 return HandleAttack(distance);
                 break;
             case squadRole.Support:
-                return HandleAttack(distance);
+                return HandleSupport();
             case squadRole.Tank:
                 return NodeState.RUNNING;
             default:
@@ -69,4 +71,32 @@ public class SquadActionNode : Node
         else
             Debug.LogWarning("Target hat kein Healt oder ist tot");
     }
+
+    private NodeState HandleSupport()
+    {
+        Blackboard targetMember = SquadManager.instance.GetLowestHealthMember();
+        if (targetMember == null)
+            return NodeState.FAILURE;
+        if (targetMember.health >= 80)
+            return NodeState.SUCCESS;
+        float distance = Vector3.Distance(agent.transform.position, targetMember.navAgent.transform.position);
+        if(distance > 4f)
+        {
+            agent.SetDestination(targetMember.navAgent.transform.position);
+            return NodeState.RUNNING;
+        }
+        
+
+        Health hp = targetMember.navAgent.GetComponent<Health>();
+        if(hp != null)
+        {
+            if (Time.time < healTime + healCooldown)
+                return NodeState.RUNNING;
+            healTime = Time.time;
+            hp.Heal(1);
+            Debug.Log(agent.name + " heilt " + targetMember.navAgent.name);
+        }
+        return NodeState.RUNNING;
+    }
+
 }

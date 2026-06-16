@@ -76,5 +76,21 @@ public class SquadManager : MonoBehaviour
         }
     }
 
+    public Blackboard GetLowestHealthMember()
+    {
+        Blackboard lowest = null;
+        float lowestHealth = float.MaxValue;
+        foreach( var member in squad.members)
+        {
+            if (member == null)
+                continue;
+            if(member.health  < lowestHealth)
+            {
+                lowestHealth = member.health;
+                lowest = member;
+            }
+        }
+        return lowest;
+    }
 
 }

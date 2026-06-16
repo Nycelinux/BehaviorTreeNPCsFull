@@ -139,4 +139,16 @@ public class Health : MonoBehaviour
         if (healthBar != null)
             Destroy(healthBar.gameObject);
     }
+
+    public void Heal(int amount)
+    {
+        if (isDead)
+            return;
+        currentHealth += amount;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        if (healthBar != null)
+            healthBar.UpdateHealthBar(currentHealth, maxHealth);
+        Debug.Log(gameObject.name + " wurde geheilt um " + amount);
+    }
 }

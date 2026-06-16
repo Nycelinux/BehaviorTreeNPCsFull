@@ -17,10 +17,17 @@ public class SquadRoleDecisionNode : Node
 
         if (blackboard.isLeader)
             blackboard.role = squadRole.Tank;
-        else if (health < 35 || fear > 70)
+        else if (health < 50)
             blackboard.role = squadRole.Support;
         else
             blackboard.role = squadRole.DPS;
+
+        /*
+         squad.members[0].role= squadRole.Tank;
+         squad.members[1].role= squadRole.Support;
+         squad.members[2].role= squadRole.DPS;
+
+         */
 
         return NodeState.SUCCESS;
     }
