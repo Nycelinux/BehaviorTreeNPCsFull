@@ -17,7 +17,10 @@
 
 ### Pause-Menü
 
-Die Pause-Funktion ist derzeit noch nicht vollständig funktionsfähig. Der Pause-Button funktioniert aktuell nicht korrekt, da mehrere UI-Panels übereinander liegen.
+Die Pause-Funktion ist derzeit noch nicht vollständig funktionsfähig. Der Pause-Button funktioniert aktuell nicht korrekt, da mehrere UI-Panels übereinander liegen. 
+
+### Prompt
+Der Convai Prompt befindet sich im ConvaiContextProvider bei >Scripts > NPC> Villagers. ConvaiNPC OnEnable(), OnDisable(), InitializeComponents(),InitializePlayerInteractionManager() wurden für das Projekt angepasst.
 
 ### Angriffssystem
 
