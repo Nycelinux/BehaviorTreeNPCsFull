@@ -75,7 +75,7 @@ MonoBehaviour:
   homePoint: {fileID: 0}
   wayPoints: []
   player: {fileID: 1495892969053053950}
-  attackDamage: 3
+  attackDamage: 2
 --- !u!95 &108182312430223409
 Animator:
   serializedVersion: 5
@@ -112,6 +112,7 @@ MonoBehaviour:
   isDead: 0
   destroyOnDeath: 1
   maxHealth: 10
+  currentHealth: 0
   healthBarPrefab: {fileID: 6883455555731519308, guid: 6f0a067b2eb0e8144bf906ef470ab008, type: 3}
   followTarget: {fileID: 0}
   uiOffset: {x: 0, y: 2.5, z: 0.5}
