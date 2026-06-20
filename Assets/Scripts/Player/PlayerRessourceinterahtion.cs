@@ -57,7 +57,8 @@ public class PlayerRessourceinterahtion : MonoBehaviour
         {
             interactable = hit.collider.transform.root.GetComponent<IInteractable>();
         }
-
+        Debug.Log("Interactable gefunden");
+        Debug.Log(interactable.GetInteractType());
         if (interactable != null && interactable.GetInteractType() == InteractType.Resource)
         {
             interactable.Interact(hit.point);

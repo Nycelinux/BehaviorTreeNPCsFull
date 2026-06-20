@@ -269,5 +269,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   detectionRange: 10
   attackRange: 2
-  attackCooldown: 2
+  attackCooldown: 5
   damage: 1

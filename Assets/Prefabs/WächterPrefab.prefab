@@ -75,7 +75,7 @@ MonoBehaviour:
   homePoint: {fileID: 0}
   wayPoints: []
   player: {fileID: 1495892969053053950}
-  attackDamage: 2
+  attackDamage: 5
 --- !u!95 &108182312430223409
 Animator:
   serializedVersion: 5
