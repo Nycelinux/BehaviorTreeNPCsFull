@@ -6,6 +6,16 @@ public class PlayerInteraction : MonoBehaviour
 {
     public Camera playerCamera;
     public float interactionDistance = 10f;
+    private void Awake()
+    {
+        if (playerCamera == null)
+        {
+            playerCamera = Camera.main;
+
+            if (playerCamera == null)
+                Debug.LogError("Keine Camera mit Tag MainCamera gefunden!");
+        }
+    }
 
     void Update()
     {

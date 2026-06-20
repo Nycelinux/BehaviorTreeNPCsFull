@@ -2442,7 +2442,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ressourcetyp: 2
   isOccupied: 0
-  maxUses: 15
+  maxUses: 15000
 --- !u!114 &543195450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3911,7 +3911,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.5649414, y: 0}
+  m_AnchoredPosition: {x: 0.5649414, y: 523}
   m_SizeDelta: {x: 1756.8091, y: 778.79395}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &855020997
@@ -8358,7 +8358,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ressourcetyp: 1
   isOccupied: 0
-  maxUses: 15
+  maxUses: 10000
 --- !u!114 &1699734103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9102,8 +9102,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -56.858032, y: 36.917503}
-  m_SizeDelta: {x: -963.715, y: -73.83501}
+  m_AnchoredPosition: {x: -56.858032, y: -11.831}
+  m_SizeDelta: {x: -963.715, y: -311.06}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1778447541
 MonoBehaviour:
@@ -10908,7 +10908,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ressourcetyp: 0
   isOccupied: 0
-  maxUses: 20
+  maxUses: 20200
 --- !u!114 &1971410339
 MonoBehaviour:
   m_ObjectHideFlags: 0

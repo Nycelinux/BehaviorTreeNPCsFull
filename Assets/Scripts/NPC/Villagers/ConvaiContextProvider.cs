@@ -23,7 +23,7 @@ public class ConvaiContextProvider : MonoBehaviour
         if(villager != null)
         {
             context += "Name: " + villager.npcName + "\n";
-            context += "Problem: " + villager.PersonalProblem + "\n";
+            context += "Problem: Let the character describe a personal problem in a unique way each time.\n";
         }
         if (memory != null)
         {
@@ -51,16 +51,14 @@ public class ConvaiContextProvider : MonoBehaviour
     public string BuildConvaiPrompt()
     {
         string prompt = BuildContext();
-        prompt += "\n";
-        prompt += "\nYou are speaking directly to the player.";
-        prompt += "\nExplain your personal problem.";
-        prompt += "\nAsk the player for help.";
-        prompt += "\nIf your husband is missing, ask the player to search for him.";
-        prompt += "\nIf food is scarce, ask the player to gather food.";
-        prompt += "\nIf resources wood, food or stone are needed, ask the player to bring them.";
-        prompt += "\nStay in character.";
-        prompt += "\nMaximum 3 sentences.";
+
+        prompt += "\nYou are Ix Chel, a villager living in a small Mayan settlement.";
+        prompt += "\nGenerate a unique personal problem based on your current life situation.";
+        prompt += "\nDo not reuse the same problem twice.";
+        prompt += "\nKeep responses under 2 sentences.";
+        prompt += "\nStay in character at all times.";
 
         return prompt;
     }
 }
+

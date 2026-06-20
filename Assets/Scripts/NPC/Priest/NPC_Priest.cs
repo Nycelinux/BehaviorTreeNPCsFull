@@ -64,34 +64,34 @@ public class NPC_Priest : NPC_Base, IInteractable
         switch (StoryManager.instance.currentStage)
         {
             case StoryStage.TempleVisits:
-                var quest = QuestManager.instance.GetQuest(QuestID.VisitTemple);
-
-                if (quest == null)
                 {
-                    Debug.Log("Quest fehlt -> wird erstellt");
-                    QuestManager.instance.AddQuest(new Quest
+                    var quest = QuestManager.instance.GetQuest(QuestID.VisitTemple);
+
+                    if (quest == null)
                     {
-                        questID = QuestID.VisitTemple,
-                        questName = "Visit Temple",
-                        requiredAmount = 1,
-                        questType = Quest.QuestType.Investigate
-                    });
-                }
+                        Debug.Log("VisitTemple Quest wird erstellt");
+                        QuestManager.instance.AddQuest(new Quest
+                        {
+                            questID = QuestID.VisitTemple,
+                            questName = "Visit Temple",
+                            description = "Die Bewohner schicken dich zum Tempel",
+                            requiredAmount = 1,
+                            currentAmount = 0,
+                            questType = Quest.QuestType.Investigate
+                        });
 
-                    if (!QuestManager.instance.IsCompleted(QuestID.VisitTemple))
-                {
-                    Debug.Log("Intro Dialogue");
-                    Debug.Log("Quest not commpleted ... ");
+                        quest = QuestManager.instance.GetQuest(QuestID.VisitTemple);
+                    }
 
                     QuestManager.instance.ProgressQuest(QuestID.VisitTemple, 1);
-                    if(quest != null && quest.readyToTurnIn)
-                    {
-                        Debug.Log("Quest completed...");
+                    quest = QuestManager.instance.GetQuest(QuestID.VisitTemple);
 
+                    if (quest != null && quest.readyToTurnIn)
+                    {
+                        Debug.Log("VisitTemple abgeschlossen");
                         QuestManager.instance.CompleteQuest(quest);
-                        StoryManager.instance.StartStage(StoryStage.FindArtifact);
                         currentDialogue = introDialogue;
-                        ;
+                        StoryManager.instance.StartStage(StoryStage.FindArtifact);
                     }
                     else
                     {

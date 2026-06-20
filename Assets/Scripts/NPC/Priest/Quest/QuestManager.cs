@@ -29,12 +29,15 @@ public class QuestManager : MonoBehaviour
     public void ProgressQuest(QuestID id, int amount)
     {
         Debug.Log("Progressquest aufgerufen: " + id);
-        Quest quest = activeQuests.Find(q => q.questID == id && q.isActive && !q.isCompleted);
+        Quest quest = activeQuests.Find(q => q.questID == id);
         if (quest == null)
         {
             Debug.LogWarning("Quest nicht gefunden: " + id);
             return;
         }
+
+        if (quest.isCompleted)
+            return;
 
         quest.currentAmount += amount;
         Debug.Log(quest.questName + ": " + quest.currentAmount + "/" + quest.requiredAmount);

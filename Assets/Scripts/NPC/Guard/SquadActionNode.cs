@@ -59,17 +59,41 @@ public class SquadActionNode : Node
     }
     private void Attack()
     {
-        Debug.Log(
-          $"{agent.name} greift an. Damage = {guard.attackDamage}"
-      );
+        Debug.Log(agent.name + " greift an");
+
         Animator animator = agent.GetComponent<Animator>();
         if (animator != null)
             animator.SetTrigger("Attack");
-        Health hp = DamageUtil.GetHealth(blackboard.currentTarget.gameObject);
-        if (hp != null && !hp.isDead)
-            hp.TakeDamage(guard.attackDamage);
-        else
-            Debug.LogWarning("Target hat kein Healt oder ist tot");
+
+        if (blackboard.currentTarget == null)
+        {
+            Debug.LogWarning("Kein Target");
+            return;
+        }
+
+        Health hp = DamageUtil.GetHealth(
+            blackboard.currentTarget.gameObject);
+
+        if (hp == null)
+        {
+            Debug.LogWarning("Enemy hat keine Health");
+            return;
+        }
+
+        if (hp.isDead)
+        {
+            Debug.LogWarning("Enemy bereits tot");
+            return;
+        }
+
+        Debug.Log("Damage applied: " + guard.attackDamage +" -> " +hp.gameObject.name);
+
+        hp.TakeDamage(guard.attackDamage);
+
+        ThreatSystem.AddThreat(
+            hp.transform.root,
+            agent.transform.root,
+            guard.attackDamage);
     }
 
     private NodeState HandleSupport()

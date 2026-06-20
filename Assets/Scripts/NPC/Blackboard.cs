@@ -11,6 +11,7 @@ public class Blackboard
     public bool isNight;
     public bool isHostile;
     public bool isLeader;
+    public bool isInDialogue;  
 
     public float fear;
     public float health;

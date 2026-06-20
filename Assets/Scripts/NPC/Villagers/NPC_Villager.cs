@@ -108,11 +108,24 @@ public class NPC_Villager : NPC_Base, IInteractable
     public void StartDialogueMode()
     {
         IsInDialogue = true;
-        if(navAgent != null)
+
+        if (navAgent != null)
         {
             navAgent.isStopped = true;
             navAgent.ResetPath();
         }
+
+    }
+
+    public void EndDialogueMode()
+    {
+        IsInDialogue = false;
+
+        if (navAgent != null)
+        {
+            navAgent.isStopped = false;
+        }
+
     }
 
     public void ResetConvaiLock()
@@ -120,15 +133,8 @@ public class NPC_Villager : NPC_Base, IInteractable
         convaiGlobalLock = false;
     }
 
-    public void EndDialogueMode()
-    {
-        IsInDialogue = false;
-        if (navAgent != null)
-        {
-            navAgent.isStopped = false;
-        }
-    }
-        public void Interact(Vector3 hitPoint)
+  
+    public void Interact(Vector3 hitPoint)
     {
         Debug.Log("=== NPC_Villager.Interact() ===");
         Debug.Log("NPC Name: " + npcName);
@@ -186,5 +192,39 @@ public class NPC_Villager : NPC_Base, IInteractable
             return;
         }
         Debug.LogError("KEIN DIALOG GEFUNDEN FÜR " + npcName);
+    }
+
+    private string currentProblem;
+
+    public string GetProblem()
+    {
+        if (string.IsNullOrEmpty(currentProblem))
+        {
+            currentProblem = GenerateRandomProblem();
+        }
+
+        return currentProblem;
+    }
+
+    public void RefreshProblem()
+    {
+        currentProblem = GenerateRandomProblem();
+    }
+
+    private string GenerateRandomProblem()
+    {
+        string[] problems =
+        {
+        "Seit dem letzten Angriff wird mein Mann vermisst",
+        "Wir brauchen Stein, um den Tempel zu verbessern",
+        "Mein Sohn ist krank",
+        "Mein Haus ist undicht und ich brauche Holz",
+        "Die Ratten fressen unser Getreide",
+        "Der Brunnen ist verschmutzt",
+        "Banditen blockieren die Händler",
+        "Die Ernte vertrocknet wegen der Hitze"
+    };
+
+        return problems[Random.Range(0, problems.Length)];
     }
 }

@@ -23,6 +23,16 @@ public class WanderNode : Node
 
     public override NodeState Evaluate()
     {
+        NPC_Villager villager = navAgent != null
+            ? navAgent.GetComponent<NPC_Villager>()
+            : null;
+
+        if (villager != null && villager.IsInDialogue)
+        {
+            navAgent.isStopped = true;
+            return NodeState.RUNNING;
+        }
+
         // Wenn pausiert -> nur zum Spieler drehen
         if (isPaused && player != null)
         {
@@ -61,7 +71,6 @@ public class WanderNode : Node
 
         return NodeState.RUNNING;
     }
-
     // Wird von auﬂen aufgerufen
     public void SetPaused(bool value)
     {

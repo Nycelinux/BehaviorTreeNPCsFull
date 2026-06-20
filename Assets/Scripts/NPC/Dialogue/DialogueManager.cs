@@ -20,6 +20,14 @@ public class DialogueManager : MonoBehaviour
         Debug.Log("dialogueUI = " + dialogueUI);
         Debug.Log("DialogueChoiceExecuter.instance = " + DialogueChoiceExecuter.instance);
         currentNpc = npc;
+        if (npc != null)
+        {
+            NPC_Villager villager = npc.GetComponent<NPC_Villager>();
+            if (villager != null)
+            {
+                villager.StartDialogueMode();
+            }
+        }
 
         if (dialogue == null)
         {

@@ -9,6 +9,7 @@ public abstract class NPC_Base : MonoBehaviour
     protected Animator animator;
     protected NavMeshAgent navAgent;
     protected bool initialized;
+    protected Blackboard blackboard;
 
     protected virtual void Awake()
     {
@@ -26,6 +27,8 @@ public abstract class NPC_Base : MonoBehaviour
             Debug.Log(name + " ROOT NULL");
             return;
         }
+        if (blackboard != null && blackboard.isInDialogue)
+            return;
 
         root.Evaluate();
         UpdateAnimation();

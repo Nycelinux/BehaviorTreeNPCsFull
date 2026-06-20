@@ -286,7 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 229ddc3cba2d9ad48946905545e4d905, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackRange: 2
+  attackRange: 5
   attackCooldown: 1
   damage: 2
   attackPoint: {fileID: 5906043029849862090}
@@ -308,6 +308,7 @@ MonoBehaviour:
   isDead: 0
   destroyOnDeath: 1
   maxHealth: 10
+  currentHealth: 0
   healthBarPrefab: {fileID: 6883455555731519308, guid: 6f0a067b2eb0e8144bf906ef470ab008, type: 3}
   followTarget: {fileID: 0}
   uiOffset: {x: 0, y: 2, z: 0}
