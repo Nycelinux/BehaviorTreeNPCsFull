@@ -13,7 +13,8 @@ public class SquadPositioningNode : Node
 
     public override NodeState Evaluate()
     {
-        
+        Debug.Log(agent.name +" POSITIONING TARGET = " +blackboard.currentTarget.name);
+
         if (blackboard.currentTarget == null)
             return NodeState.FAILURE;
 

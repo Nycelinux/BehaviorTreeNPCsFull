@@ -22,7 +22,12 @@ public class NPC_Guard : NPC_Base
        
         blackboard.navAgent = navAgent;
         blackboard.player = player;
-        blackboard.health = GetComponent<Health>() != null ? GetComponent<Health>().currentHealth : 100f;
+        Health hp = GetComponent<Health>();
+
+        if (hp != null)
+            blackboard.health = hp.maxHealth;
+        else
+            blackboard.health = 100f;
         blackboard.fear = 0f;
         blackboard.hunger = 0f;
         blackboard.reputation = 50f;

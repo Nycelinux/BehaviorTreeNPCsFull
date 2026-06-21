@@ -14,13 +14,18 @@ public class SquadRoleDecisionNode : Node
             return NodeState.FAILURE;
         float health = blackboard.health;
         float fear = blackboard.fear;
-
+        Debug.Log(
+      blackboard.navAgent.name +
+      " Health=" + blackboard.health +
+      " IsLeader=" + blackboard.isLeader
+  );
         if (blackboard.isLeader)
             blackboard.role = squadRole.Tank;
-        else if (health < 50)
+        else if (health < 5)
             blackboard.role = squadRole.Support;
         else
             blackboard.role = squadRole.DPS;
+     
 
         /*
          squad.members[0].role= squadRole.Tank;
@@ -28,6 +33,7 @@ public class SquadRoleDecisionNode : Node
          squad.members[2].role= squadRole.DPS;
 
          */
+        Debug.Log(blackboard.navAgent.name + " ROLE = " + blackboard.role);
 
         return NodeState.SUCCESS;
     }

@@ -17,19 +17,43 @@ public class SquadManager : MonoBehaviour
     public void Register(Blackboard blackboard)
     {
         if (!squad.members.Contains(blackboard))
+        {
             squad.members.Add(blackboard);
-    }
 
+            if (squad.members.Count == 1)
+            {
+                blackboard.isLeader = true;
+
+                Debug.Log(
+                    blackboard.navAgent.name +
+                    " assigned as LEADER"
+                );
+            }
+        }
+    }
     public void AssignRoles()
     {
-        foreach (var member in squad.members) {
+        foreach (var member in squad.members)
+        {
+            if (member == null)
+                continue;
 
-            if (member.health < 30)
+            if (member.isLeader)
+                member.role = squadRole.Tank;
+
+            else if (member.health < 3)
                 member.role = squadRole.Support;
-            else if (member.fear > 70)
+            else if (member.fear > 7)
                 member.role = squadRole.Scout;
+
             else
                 member.role = squadRole.DPS;
+
+            Debug.Log(
+                member.navAgent.name +
+                " assigned role = " +
+                member.role
+            );
         }
     }
 

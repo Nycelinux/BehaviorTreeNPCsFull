@@ -34,6 +34,7 @@ public class DetectEnemyNode : Node
         }
         if(bestTarget != null)
         {
+            Debug.Log(agent.name + " FOUND TARGET: " + bestTarget.name);
             blackboard.currentTarget = bestTarget;
             SquadManager.instance?.SetCombat(bestTarget);
             GuardAlertSystem.instance?.AlertAll(bestTarget);

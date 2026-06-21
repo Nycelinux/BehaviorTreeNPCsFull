@@ -65,16 +65,16 @@ public class NPC_Priest : NPC_Base, IInteractable
         {
             case StoryStage.TempleVisits:
                 {
-                    var quest = QuestManager.instance.GetQuest(QuestID.VisitTemple);
+                    // QUEST AUTOMATISCH ERFÜLLEN
+                    Quest quest = QuestManager.instance.GetQuest(QuestID.VisitTemple);
 
                     if (quest == null)
                     {
-                        Debug.Log("VisitTemple Quest wird erstellt");
                         QuestManager.instance.AddQuest(new Quest
                         {
                             questID = QuestID.VisitTemple,
                             questName = "Visit Temple",
-                            description = "Die Bewohner schicken dich zum Tempel",
+                            description = "Besuche die Priesterin",
                             requiredAmount = 1,
                             currentAmount = 0,
                             questType = Quest.QuestType.Investigate
@@ -84,22 +84,14 @@ public class NPC_Priest : NPC_Base, IInteractable
                     }
 
                     QuestManager.instance.ProgressQuest(QuestID.VisitTemple, 1);
-                    quest = QuestManager.instance.GetQuest(QuestID.VisitTemple);
+                    QuestManager.instance.CompleteQuest(quest);
 
-                    if (quest != null && quest.readyToTurnIn)
-                    {
-                        Debug.Log("VisitTemple abgeschlossen");
-                        QuestManager.instance.CompleteQuest(quest);
-                        currentDialogue = introDialogue;
-                        StoryManager.instance.StartStage(StoryStage.FindArtifact);
-                    }
-                    else
-                    {
-                        Debug.Log("quest noch nicht abgeschlossen");
+                    currentDialogue = introDialogue;
 
-                    }
+                    StoryManager.instance.StartStage(StoryStage.FindArtifact);
+                    break;
                 }
-                break;
+
             case StoryStage.FindArtifact:
                 if (!QuestManager.instance.IsReadyToTurnIn(QuestID.FindArtifact))
                 {

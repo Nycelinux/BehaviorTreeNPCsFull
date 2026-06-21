@@ -7,12 +7,14 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] GameObject pauseMenu;
     [SerializeField] GameObject gameOverlay;
+    [SerializeField] GameObject optionsPanel;
 
     public void Pause()
     {
         FindObjectOfType<PlayerController>().canLock= false;
         Debug.Log("pause gedrückt");
         gameOverlay.SetActive(false);
+        optionsPanel.SetActive(false);
         pauseMenu.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -52,6 +54,8 @@ public class PauseMenu : MonoBehaviour
     public void Options()
     {
         //Options as own scene instead of Panel in main menu?
+        pauseMenu.SetActive(false);
+        optionsPanel.SetActive(true);
         Time.timeScale = 1;
     }
 }

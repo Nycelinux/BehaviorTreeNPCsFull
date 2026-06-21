@@ -20,6 +20,10 @@ public class SquadActionNode : Node
 
     public override NodeState Evaluate()
     {
+        Debug.Log(
+    agent.name +
+    " ACTION NODE"
+);
         if (blackboard.currentTarget == null)
             return NodeState.FAILURE;
 
