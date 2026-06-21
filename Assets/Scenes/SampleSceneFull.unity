@@ -2455,7 +2455,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8ced53254358134f96e346cbda93aeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 0}
+  playerCamera: {fileID: 963194227}
   interactionDistance: 10
 --- !u!1 &573550482
 GameObject:
@@ -8385,7 +8385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8ced53254358134f96e346cbda93aeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 0}
+  playerCamera: {fileID: 963194227}
   interactionDistance: 10
 --- !u!1 &1708406453
 GameObject:
@@ -10935,7 +10935,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8ced53254358134f96e346cbda93aeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 0}
+  playerCamera: {fileID: 963194227}
   interactionDistance: 10
 --- !u!1 &1975335085
 GameObject:

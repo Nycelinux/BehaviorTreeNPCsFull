@@ -19,13 +19,14 @@ public class DetectEnemyNode : Node
         {
             if (!hit.CompareTag("Enemy"))
                 continue;
+            Health hp = hit.GetComponentInParent<Health>();
+
+            if (hp == null || hp.isDead)
+                continue;
             Transform root = hit.transform.root;
             if (root == agent.transform.root)
                 continue;
 
-            Health hp = DamageUtil.GetHealth(root.gameObject);
-            if (hp == null || hp.isDead)
-                continue;
             if (!TargetRules.CanBeTargeted(agent.transform, root))
                 continue;
             bestTarget = root;

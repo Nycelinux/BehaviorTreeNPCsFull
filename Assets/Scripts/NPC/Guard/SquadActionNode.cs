@@ -20,16 +20,24 @@ public class SquadActionNode : Node
 
     public override NodeState Evaluate()
     {
-        
         if (blackboard.currentTarget == null)
             return NodeState.FAILURE;
-        Debug.Log(agent.name + "SquadActionNode");
+
+        Health targetHealth = DamageUtil.GetHealth(blackboard.currentTarget.gameObject);
+
+        if (targetHealth == null || targetHealth.isDead)
+        {
+            Debug.LogWarning("INVALID TARGET FOR GUARD: " + blackboard.currentTarget.name);
+            return NodeState.FAILURE;
+        }
+            
+
         float distance = Vector3.Distance(agent.transform.position, blackboard.currentTarget.position);
+
         switch (blackboard.role)
         {
             case squadRole.DPS:
-                return HandleAttack(distance);
-                break;
+                return HandleDPS();
             case squadRole.Support:
                 return HandleSupport();
             case squadRole.Tank:
@@ -38,89 +46,112 @@ public class SquadActionNode : Node
                 return NodeState.FAILURE;
         }
 
-    }
-
-    private NodeState HandleAttack(float distance)
-    {
-        if (distance <= attackRange)
-        {
-            TryAttack();
-        }
-           
         return NodeState.RUNNING;
     }
-   
-    private void TryAttack()
+
+    private NodeState HandleAttack(float distance, Health targetHealth)
     {
+        agent.SetDestination(blackboard.currentTarget.position);
+
+        if (distance > attackRange)
+            return NodeState.RUNNING;
+
         if (Time.time < lastAttackTime + attackCooldown)
-            return;
+            return NodeState.RUNNING;
+
         lastAttackTime = Time.time;
-        Attack();
+
+        Attack(targetHealth);
+
+        return NodeState.RUNNING;
     }
-    private void Attack()
+    private void Attack(Health targetHealth)
     {
-        Debug.Log(agent.name + " greift an");
-
-        Animator animator = agent.GetComponent<Animator>();
-        if (animator != null)
-            animator.SetTrigger("Attack");
-
         if (blackboard.currentTarget == null)
-        {
-            Debug.LogWarning("Kein Target");
             return;
-        }
 
-        Health hp = DamageUtil.GetHealth(
-            blackboard.currentTarget.gameObject);
+        Health hp = DamageUtil.GetHealth(blackboard.currentTarget.gameObject);
 
         if (hp == null)
         {
-            Debug.LogWarning("Enemy hat keine Health");
+            Debug.LogWarning("GUARD HIT FAIL - no health on: "
+                + blackboard.currentTarget.name);
             return;
         }
 
         if (hp.isDead)
-        {
-            Debug.LogWarning("Enemy bereits tot");
             return;
-        }
 
-        Debug.Log("Damage applied: " + guard.attackDamage +" -> " +hp.gameObject.name);
+        Debug.Log($"{agent.name} HITS {hp.name} for {guard.attackDamage}");
+
+        Animator anim = agent.GetComponent<Animator>();
+        if (anim != null)
+            anim.SetTrigger("Attack");
 
         hp.TakeDamage(guard.attackDamage);
 
         ThreatSystem.AddThreat(
             hp.transform.root,
             agent.transform.root,
-            guard.attackDamage);
+            guard.attackDamage
+        );
     }
+    private NodeState HandleDPS()
+    {
+        Health targetHealth = DamageUtil.GetHealth(blackboard.currentTarget.gameObject);
 
+        if (targetHealth == null || targetHealth.isDead)
+            return NodeState.FAILURE;
+
+        float distance = Vector3.Distance(agent.transform.position, blackboard.currentTarget.position);
+
+        agent.SetDestination(blackboard.currentTarget.position);
+
+        if (distance > attackRange)
+            return NodeState.RUNNING;
+
+        if (Time.time < lastAttackTime + attackCooldown)
+            return NodeState.RUNNING;
+
+        lastAttackTime = Time.time;
+
+        Attack(targetHealth);
+
+        return NodeState.RUNNING;
+    }
     private NodeState HandleSupport()
     {
         Blackboard targetMember = SquadManager.instance.GetLowestHealthMember();
+
         if (targetMember == null)
             return NodeState.FAILURE;
-        if (targetMember.health >= 80)
+
+        Health hp = targetMember.navAgent.GetComponent<Health>();
+
+        if (hp == null || hp.isDead)
+            return NodeState.FAILURE;
+
+        if (hp.currentHealth >= 80)
             return NodeState.SUCCESS;
+
         float distance = Vector3.Distance(agent.transform.position, targetMember.navAgent.transform.position);
-        if(distance > 4f)
+
+        if (distance > 4f)
         {
             agent.SetDestination(targetMember.navAgent.transform.position);
             return NodeState.RUNNING;
         }
-        
 
-        Health hp = targetMember.navAgent.GetComponent<Health>();
-        if(hp != null)
-        {
-            if (Time.time < healTime + healCooldown)
-                return NodeState.RUNNING;
-            healTime = Time.time;
-            hp.Heal(1);
-            Debug.Log(agent.name + " heilt " + targetMember.navAgent.name);
-        }
+        if (Time.time < healTime + healCooldown)
+            return NodeState.RUNNING;
+
+        healTime = Time.time;
+
+        hp.Heal(1);
+
+        Debug.Log(agent.name + " heilt " + targetMember.navAgent.name);
+
         return NodeState.RUNNING;
-    }
+    }   
 
 }
