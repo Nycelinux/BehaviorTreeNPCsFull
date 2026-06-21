@@ -102,23 +102,27 @@ public class SquadActionNode : Node
     }
     private NodeState HandleDPS()
     {
-        Health targetHealth = DamageUtil.GetHealth(blackboard.currentTarget.gameObject);
+        if (blackboard.currentTarget == null)
+            return NodeState.FAILURE;
 
+        Health targetHealth = DamageUtil.GetHealth(blackboard.currentTarget.gameObject);
         if (targetHealth == null || targetHealth.isDead)
             return NodeState.FAILURE;
 
         float distance = Vector3.Distance(agent.transform.position, blackboard.currentTarget.position);
 
-        agent.SetDestination(blackboard.currentTarget.position);
-
         if (distance > attackRange)
+        {
+            agent.SetDestination(blackboard.currentTarget.position);
             return NodeState.RUNNING;
+        }
+
+        agent.ResetPath(); // WICHTIG gegen Kreiseln
 
         if (Time.time < lastAttackTime + attackCooldown)
             return NodeState.RUNNING;
 
         lastAttackTime = Time.time;
-
         Attack(targetHealth);
 
         return NodeState.RUNNING;

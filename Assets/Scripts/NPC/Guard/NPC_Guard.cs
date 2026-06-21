@@ -12,6 +12,9 @@ public class NPC_Guard : NPC_Base
     private Blackboard blackboard;
     private bool iinitialized =false;
     private bool hasConvai = false;
+    private float stuckTimer;
+    private Vector3 lastPos;
+
 
 
 
@@ -71,6 +74,19 @@ public class NPC_Guard : NPC_Base
         Health hp = GetComponent<Health>();
         if (hp != null)
             blackboard.health = hp.currentHealth;
+        if (Vector3.Distance(transform.position, lastPos) < 0.05f)
+            stuckTimer += Time.deltaTime;
+        else
+            stuckTimer = 0;
+
+        if (stuckTimer > 2f)
+        {
+            navAgent.ResetPath();
+            stuckTimer = 0;
+        }
+
+        lastPos = transform.position;
+
         base.Update();
     }
 

@@ -61,7 +61,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    void HandleCombat()
+    /*void HandleCombat()
     {
         if (!TargetRules.CanBeTargeted(transform,target))
         {
@@ -87,5 +87,49 @@ public class EnemyAI : MonoBehaviour
         }
         if (distance > 15f)
             target = null; 
+    }*/
+    void HandleCombat()
+    {
+        if (target == null)
+            return;
+
+        Health hp = DamageUtil.GetHealth(target.gameObject);
+
+        if (hp == null || hp.isDead)
+        {
+            target = null;
+            navAgent.ResetPath();
+            return;
+        }
+
+        if (!TargetRules.CanBeTargeted(transform, target))
+        {
+            target = null;
+            navAgent.ResetPath();
+            return;
+        }
+
+        navAgent.SetDestination(target.position);
+
+        float distance = Vector3.Distance(transform.position, target.position);
+
+        if (distance <= attackRange)
+        {
+            if (Time.time >= lastAttackTime + attackCooldown)
+            {
+                hp.TakeDamage(damage);
+
+                ThreatSystem.AddThreat(
+                    target,
+                    transform,
+                    damage
+                );
+
+                lastAttackTime = Time.time;
+            }
+        }
+
+        if (distance > 15f)
+            target = null;
     }
 }

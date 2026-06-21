@@ -205,20 +205,29 @@ public class NPCReaction : MonoBehaviour
     private float reputationTimer;
     void UpdateLoyality()
     {
+        if (GameManager.instance == null) return;
+
         if (fear > 70)
         {
-            loyality -= Time.deltaTime * 2f;
             reputationTimer += Time.deltaTime;
-            if (reputationTimer >= 5f)
+
+            if (reputationTimer >= 10f)
             {
-                GameManager.instance.reputation -= 1;
+                GameManager.instance.reputation = Mathf.Max(
+                    0,
+                    GameManager.instance.reputation - 1
+                );
+
                 reputationTimer = 0f;
             }
-
         }
+        else
+        {
+            reputationTimer = 0f;
+        }
+
         loyality = Mathf.Clamp(loyality, 0, 100);
     }
-
     void SpreadFear()
     {
         Collider[] nearby = Physics.OverlapSphere(transform.position, 5f);
